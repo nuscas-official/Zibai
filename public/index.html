@@ -11,7 +11,7 @@
   <!-- Form: draw, details and optional profile image on one page -->
   <section id="step-form">
     <div id="part-draw">
-      <h2>1. Draw your avatar</h2>
+      <h2>1. Draw your character</h2>
       <canvas id="board"></canvas>
 
       <div class="row" id="tools">
@@ -24,7 +24,9 @@
       <div class="palette" id="palette"></div>
 
       <div class="row">
-        <input type="color" id="colorInput" value="#000000" aria-label="Custom colour">
+        <label class="custom-colour" title="Custom colour">
+          <input type="color" id="colorInput" value="#000000" aria-label="Custom colour">
+        </label>
         <button id="undo">Undo</button>
         <button id="redo">Redo</button>
         <button id="gridToggle" aria-pressed="true">Grid</button>
@@ -34,7 +36,7 @@
     </div>
 
     <div id="part-details" class="part">
-      <h2>2. Your character</h2>
+      <h2>2. Name your character</h2>
       <label><span>Character name</span>
         <input type="text" id="name" maxlength="24" autocomplete="off">
       </label>
@@ -45,7 +47,7 @@
     </div>
 
     <div id="part-win" class="part">
-      <h2>3. Profile image (optional)</h2>
+      <h2>3. Character profile pic (optional)</h2>
       <p>This will be displayed on the victory screen.</p>
       <p class="muted">Choose a picture, then drag and zoom to frame it. It will be saved at 640×480.</p>
       <div class="row">

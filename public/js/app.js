@@ -7,8 +7,9 @@ const DRAFT_KEY = 'zibai.draft';
 const WIN_MAX = 1.5 * 1024 * 1024;
 
 const PALETTE = [
-  '#000000', '#ffffff', '#7f7f7f', '#c3c3c3', '#5a3a22', '#a0662f', '#f2c9a0', '#ffb3c6',
-  '#e02424', '#ff7a1a', '#ffd400', '#7ccf35', '#1c8a3a', '#2ec4e6', '#1f5fe0', '#1a2a5e',
+  '#000000', '#ffffff', '#4a4a4a', '#7f7f7f', '#c3c3c3', '#5a3a22', '#a0662f', '#f2c9a0',
+  '#8b1a2b', '#e02424', '#ffb3c6', '#ff7a1a', '#ffd400', '#fff3b0', '#7ccf35', '#1c8a3a',
+  '#2ec4e6', '#a8dcf0', '#1f5fe0', '#7a9ad0', '#1a2a5e', '#6a3a9a', '#c58fe0', '#e040a0',
 ];
 
 // --- draft (localStorage may be unavailable; never let it break the page) ---

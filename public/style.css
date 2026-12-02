@@ -45,7 +45,6 @@ button.primary, button[aria-pressed="true"] { background: var(--fg); color: var(
 button:disabled { opacity: 0.4; cursor: default; }
 
 input[type="text"], input[type="password"] { padding: 8px; width: 100%; }
-input[type="color"] { padding: 0; width: 40px; height: 40px; }
 
 label { display: block; margin-bottom: 12px; }
 label > span { display: block; font-size: 14px; margin-bottom: 4px; }
@@ -65,8 +64,32 @@ canvas.pixelated, img.pixelated { image-rendering: pixelated; }
   touch-action: none;
   margin-bottom: 12px;
 }
-.palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 12px; }
-.swatch { min-height: 32px; padding: 0; border: 1px solid var(--line); }
+.palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; max-width: 512px; margin-bottom: 12px; }
+.swatch { aspect-ratio: 1; min-height: 0; padding: 0; border: 1px solid var(--line); }
+.custom-colour {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #ff3b3b, #ffb800, #3bd16f, #2ec4e6, #4b5cff, #c03bff);
+  cursor: pointer;
+}
+.custom-colour::after {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+.custom-colour input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.custom-colour:focus-within { outline: 3px solid var(--fg); outline-offset: 1px; }
 .swatch[aria-pressed="true"] { outline: 3px solid var(--fg); outline-offset: 1px; }
 
 /* Crop */
