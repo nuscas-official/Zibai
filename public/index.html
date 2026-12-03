@@ -13,6 +13,16 @@
     <div id="part-draw">
       <h2>1. Draw your character</h2>
       <canvas id="board"></canvas>
+      <div class="row zoom">
+        <button id="zoomOut" aria-label="Zoom out">−</button>
+        <button id="zoomIn" aria-label="Zoom in">+</button>
+        <button id="zoomReset" aria-label="Zoom to fit" title="Zoom to fit"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.75 5.5V1.75H5.5M10.5 1.75h3.75V5.5M14.25 10.5v3.75H10.5M5.5 14.25H1.75V10.5"/><rect x="5" y="5" width="6" height="6" rx="1"/></svg></button>
+        <span class="muted" id="zoomLevel">100%</span>
+        <button id="undo" class="push" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+        <button id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+        <button id="gridToggle" aria-pressed="true" aria-label="Grid" title="Grid"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
+        <button id="clear" aria-label="Clear" title="Clear"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+      </div>
 
       <div class="row" id="tools">
         <button data-tool="pencil" aria-pressed="true">Pencil</button>
@@ -21,17 +31,10 @@
         <button data-tool="eyedropper">Eyedropper</button>
       </div>
 
-      <div class="palette" id="palette"></div>
-
-      <div class="row">
-        <label class="custom-colour" title="Custom colour">
-          <input type="color" id="colorInput" value="#000000" aria-label="Custom colour">
-        </label>
-        <button id="undo">Undo</button>
-        <button id="redo">Redo</button>
-        <button id="gridToggle" aria-pressed="true">Grid</button>
-        <button id="clear">Clear</button>
+      <div class="palette" id="palette">
+        <button class="custom-colour" id="openColours" aria-label="All colours" title="All colours"></button>
       </div>
+
       <p class="error" id="drawError"></p>
     </div>
 
@@ -48,10 +51,11 @@
 
     <div id="part-win" class="part">
       <h2>3. Character profile pic (optional)</h2>
-      <p>This will be displayed on the victory screen.</p>
-      <p class="muted">Choose a picture, then drag and zoom to frame it. It will be saved at 640×480.</p>
-      <div class="row">
-        <input type="file" id="winFile" accept="image/*">
+      <div class="upload-box">
+        <p>This will be displayed on the victory screen.</p>
+        <p class="muted">Choose a picture, then drag and zoom to frame it. It will be saved at 640×480.</p>
+        <input type="file" id="winFile" accept="image/*" hidden>
+        <button type="button" class="with-icon" id="chooseWin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Choose image</button>
       </div>
       <div id="cropArea" hidden>
         <canvas id="cropCanvas"></canvas>
@@ -71,9 +75,13 @@
       <div><canvas id="previewLarge" class="pixelated" width="256" height="256"></canvas><div class="muted">8×</div></div>
       <div><canvas id="previewActual" width="32" height="32"></canvas><div class="muted">Actual size</div></div>
     </div>
-    <p class="big" id="previewNick"></p>
+    <p class="field-label">Character name</p>
     <p id="previewName"></p>
-    <img id="previewWin" class="win-preview" alt="Profile image" hidden>
+    <p class="field-label">Nickname</p>
+    <p id="previewNick"></p>
+    <p class="field-label">Profile pic</p>
+    <img id="previewWin" class="win-preview" alt="Profile pic" hidden>
+    <p id="previewNoWin">No profile pic uploaded.</p>
     <p class="error" id="submitError"></p>
     <div class="row end">
       <button data-back="step-form">Back</button>
@@ -91,6 +99,18 @@
     <div class="row"><button id="again">Make another</button></div>
   </section>
 </main>
+
+<dialog id="colourWindow" class="colour-window" aria-labelledby="colourWindowTitle">
+  <div class="colour-window-head">
+    <h2 id="colourWindowTitle">Colours</h2>
+    <label class="custom-pick" title="Custom colour">
+      <input type="color" id="colorInput" value="#000000" aria-label="Custom colour">
+      <span>Custom</span>
+    </label>
+    <button class="icon" id="closeColours" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="palette-grid" id="paletteGrid"></div>
+</dialog>
 <script type="module" src="/js/app.js"></script>
 </body>
 </html>
